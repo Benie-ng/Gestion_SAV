@@ -1,0 +1,103 @@
+{% extends 'sav/base_dashboard.html' %}
+
+{% block page_title %}Détails du Ticket{% endblock %}
+
+{% block dashboard_content %}
+<div class="space-y-6">
+    <div class="flex items-center justify-between">
+        <h1 class="text-3xl font-bold text-primary">{{ ticket.numero }}</h1>
+        <div class="flex gap-3">
+            <a href="{% url 'ticket_edit' ticket.id %}" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg font-semibold transition">
+                ✏️ Modifier
+            </a>
+            <form method="post" action="{% url 'ticket_delete' ticket.id %}" class="inline" onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer ce ticket?')">
+                {% csrf_token %}
+                <button type="submit" class="bg-red-600 hover:bg-red-700 text-white px-6 py-3 rounded-lg font-semibold transition">
+                    🗑️ Supprimer
+                </button>
+            </form>
+            <a href="{% url 'tickets_list' %}" class="bg-gray-300 hover:bg-gray-400 text-gray-800 px-6 py-3 rounded-lg font-semibold transition">
+                ← Retour
+            </a>
+        </div>
+    </div>
+
+    <div class="bg-white rounded-xl shadow-md p-8">
+        <div class="mb-6 pb-6 border-b flex items-center justify-between">
+            <div>
+                <p class="text-gray-600">Créé le {{ ticket.date_creation|date:"d/m/Y à H:i" }}</p>
+            </div>
+            <div class="flex gap-2">
+                <span class="px-4 py-2 rounded-lg text-sm font-medium
+                    {% if ticket.statut == 'en-attente' %}bg-yellow-100 text-yellow-800
+                    {% elif ticket.statut == 'en-cours' %}bg-blue-100 text-blue-800
+                    {% elif ticket.statut == 'termine' %}bg-green-100 text-green-800
+                    {% elif ticket.statut == 'attente-piece' %}bg-orange-100 text-orange-800
+                    {% else %}bg-red-100 text-red-800{% endif %}">
+                    {{ ticket.get_statut_display }}
+                </span>
+                <span class="px-4 py-2 rounded-lg text-sm font-medium
+                    {% if ticket.priorite == 'haute' %}bg-red-100 text-red-800
+                    {% elif ticket.priorite == 'moyenne' %}bg-yellow-100 text-yellow-800
+                    {% else %}bg-green-100 text-green-800{% endif %}">
+                    {{ ticket.get_priorite_display }}
+                </span>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-8">
+            <div>
+                <h3 class="text-lg font-bold text-primary mb-4">Client</h3>
+                <div class="space-y-2">
+                    <p><span class="text-gray-600">Nom:</span> <span class="font-semibold">{{ ticket.client.nom }}</span></p>
+                    <p><span class="text-gray-600">Téléphone:</span> <span class="font-semibold">{{ ticket.client.telephone }}</span></p>
+                    <p><span class="text-gray-600">Email:</span> <span class="font-semibold">{{ ticket.client.email }}</span></p>
+                    <p><span class="text-gray-600">Ville:</span> <span class="font-semibold">{{ ticket.client.ville }}</span></p>
+                </div>
+            </div>
+
+            <div>
+                <h3 class="text-lg font-bold text-primary mb-4">Équipement</h3>
+                <div class="space-y-2">
+                    <p><span class="text-gray-600">Type:</span> <span class="font-semibold">{{ ticket.get_equipement_display }}</span></p>
+                    <p><span class="text-gray-600">Marque:</span> <span class="font-semibold">{{ ticket.marque }}</span></p>
+                    <p><span class="text-gray-600">Série:</span> <span class="font-semibold">{{ ticket.serie|default:"-" }}</span></p>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-6">
+            <h3 class="text-lg font-bold text-primary mb-4">Description de la Panne</h3>
+            <div class="bg-gray-50 p-4 rounded-lg">
+                <p class="text-gray-800">{{ ticket.description_panne }}</p>
+            </div>
+        </div>
+
+        {% if ticket.technicien %}
+        <div class="mt-6">
+            <h3 class="text-lg font-bold text-primary mb-4">Technicien Assigné</h3>
+            <div class="bg-blue-50 p-4 rounded-lg">
+                <p class="font-semibold">{{ ticket.technicien.user.get_full_name }}</p>
+                <p class="text-sm text-gray-600">{{ ticket.technicien.telephone }}</p>
+            </div>
+        </div>
+        {% endif %}
+
+        {% if ticket.rapport_intervention %}
+        <div class="mt-6">
+            <h3 class="text-lg font-bold text-primary mb-4">Rapport d'Intervention</h3>
+            <div class="bg-gray-50 p-4 rounded-lg">
+                <p class="text-gray-800">{{ ticket.rapport_intervention }}</p>
+            </div>
+        </div>
+        {% endif %}
+
+        {% if ticket.cout_reparation > 0 %}
+        <div class="mt-6">
+            <h3 class="text-lg font-bold text-primary mb-4">Coût de Réparation</h3>
+            <p class="text-3xl font-bold text-green-600">{{ ticket.cout_reparation }} DH</p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

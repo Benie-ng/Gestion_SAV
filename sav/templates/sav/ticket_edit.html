@@ -1,0 +1,149 @@
+{% extends 'sav/base_dashboard.html' %}
+
+{% block page_title %}Modifier Ticket{% endblock %}
+
+{% block dashboard_content %}
+<div class="space-y-6">
+    <div class="flex items-center justify-between">
+        <h1 class="text-3xl font-bold text-primary">Modifier Ticket {{ ticket.numero }}</h1>
+        <a href="{% url 'ticket_detail' ticket.id %}" class="bg-gray-300 hover:bg-gray-400 text-gray-800 px-6 py-3 rounded-lg font-semibold transition">
+            ← Retour
+        </a>
+    </div>
+
+    {% if messages %}
+    {% for message in messages %}
+    <div class="p-4 rounded-lg {% if message.tags == 'success' %}bg-green-100 text-green-800{% else %}bg-red-100 text-red-800{% endif %}">
+        {{ message }}
+    </div>
+    {% endfor %}
+    {% endif %}
+
+    <form method="post" class="bg-white rounded-xl shadow-md p-8 space-y-6">
+        {% csrf_token %}
+
+        <!-- Informations Client -->
+        <div>
+            <h3 class="text-lg font-bold text-primary mb-4">Informations Client</h3>
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Nom complet *</label>
+                    <input type="text" name="client_nom" value="{{ ticket.client.nom }}" required
+                        class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-secondary" />
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Téléphone *</label>
+                    <input type="tel" name="client_telephone" value="{{ ticket.client.telephone }}" required
+                        class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-secondary" />
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Email *</label>
+                    <input type="email" name="client_email" value="{{ ticket.client.email }}" required
+                        class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-secondary" />
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Ville *</label>
+                    <input type="text" name="client_ville" value="{{ ticket.client.ville }}" required
+                        class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-secondary" />
+                </div>
+            </div>
+        </div>
+
+        <!-- Informations Équipement -->
+        <div>
+            <h3 class="text-lg font-bold text-primary mb-4">Informations Équipement</h3>
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Type d'équipement *</label>
+                    <select name="equipement" required
+                        class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-secondary">
+                        {% for value, label in equipements %}
+                        <option value="{{ value }}" {% if value == ticket.equipement %}selected{% endif %}>{{ label }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Marque *</label>
+                    <input type="text" name="marque" value="{{ ticket.marque }}" list="marques-list" required
+                        class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-secondary" />
+                    <datalist id="marques-list">
+                        {% for marque in marques %}
+                        <option value="{{ marque }}">
+                        {% endfor %}
+                    </datalist>
+                </div>
+                <div class="col-span-2">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">N° de série</label>
+                    <input type="text" name="serie" value="{{ ticket.serie }}"
+                        class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-secondary" />
+                </div>
+            </div>
+        </div>
+
+        <!-- Description et Statut -->
+        <div class="grid grid-cols-2 gap-4">
+            <div class="col-span-2">
+                <label class="block text-sm font-medium text-gray-700 mb-2">Description de la panne *</label>
+                <textarea name="description_panne" rows="4" required
+                    class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-secondary">{{ ticket.description_panne }}</textarea>
+            </div>
+            
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Statut *</label>
+                <select name="statut" required
+                    class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-secondary">
+                    {% for value, label in statuts %}
+                    <option value="{{ value }}" {% if value == ticket.statut %}selected{% endif %}>{{ label }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Priorité *</label>
+                <select name="priorite" required
+                    class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-secondary">
+                    {% for value, label in priorites %}
+                    <option value="{{ value }}" {% if value == ticket.priorite %}selected{% endif %}>{{ label }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Technicien</label>
+                <select name="technicien_id"
+                    class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-secondary">
+                    <option value="">Non assigné</option>
+                    {% for tech in techniciens %}
+                    <option value="{{ tech.id }}" {% if ticket.technicien and tech.id == ticket.technicien.id %}selected{% endif %}>
+                        {{ tech.user.get_full_name }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Coût de réparation (DH)</label>
+                <input type="number" name="cout_reparation" value="{{ ticket.cout_reparation }}" step="0.01"
+                    class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-secondary" />
+            </div>
+        </div>
+
+        <!-- Rapport d'intervention -->
+        <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2">Rapport d'intervention</label>
+            <textarea name="rapport_intervention" rows="6"
+                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-secondary">{{ ticket.rapport_intervention }}</textarea>
+        </div>
+
+        <!-- Boutons -->
+        <div class="flex gap-3 pt-6 border-t">
+            <button type="submit" class="flex-1 bg-secondary hover:bg-primary text-white py-3 px-6 rounded-lg font-semibold transition">
+                💾 Enregistrer les modifications
+            </button>
+            <a href="{% url 'ticket_detail' ticket.id %}" class="flex-1 bg-gray-300 hover:bg-gray-400 text-gray-800 py-3 px-6 rounded-lg font-semibold transition text-center">
+                Annuler
+            </a>
+        </div>
+    </form>
+</div>
+{% endblock %}

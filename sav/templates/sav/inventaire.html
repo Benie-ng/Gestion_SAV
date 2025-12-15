@@ -1,0 +1,109 @@
+{% extends 'sav/base_dashboard.html' %}
+
+{% block page_title %}Inventaire{% endblock %}
+
+{% block dashboard_content %}
+<div class="space-y-6">
+    <div class="flex items-center justify-between">
+        <h1 class="text-3xl font-bold text-primary">Inventaire des Pièces</h1>
+    </div>
+
+    {% if pieces_critiques.count > 0 %}
+    <div class="bg-red-50 border-l-4 border-red-500 p-4 rounded-lg">
+        <div class="flex items-center">
+            <svg class="w-6 h-6 text-red-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+            </svg>
+            <div>
+                <h3 class="text-red-800 font-semibold">Alerte Stock Critique</h3>
+                <p class="text-red-600">{{ pieces_critiques.count }} pièce(s) en rupture ou proche de la rupture</p>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    <div class="grid grid-cols-4 gap-6">
+        <div class="bg-white rounded-xl shadow-md p-6">
+            <p class="text-sm text-gray-600">Total Pièces</p>
+            <p class="text-3xl font-bold text-primary mt-2">{{ pieces.count }}</p>
+        </div>
+        <div class="bg-white rounded-xl shadow-md p-6">
+            <p class="text-sm text-gray-600">Stock Critique</p>
+            <p class="text-3xl font-bold text-red-600 mt-2">{{ pieces_critiques.count }}</p>
+        </div>
+        <div class="bg-white rounded-xl shadow-md p-6">
+            <p class="text-sm text-gray-600">Catégories</p>
+            <p class="text-3xl font-bold text-purple-600 mt-2">{{ categories.count }}</p>
+        </div>
+        <div class="bg-white rounded-xl shadow-md p-6">
+            <p class="text-sm text-gray-600">Mouvements</p>
+            <p class="text-3xl font-bold text-blue-600 mt-2">{{ derniers_mouvements.count }}</p>
+        </div>
+    </div>
+
+    <div class="bg-white rounded-xl shadow-md p-6">
+        <form method="get" class="grid grid-cols-4 gap-4 mb-6">
+            <input type="text" name="search" placeholder="Rechercher..." value="{{ request.GET.search }}"
+                class="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-secondary" />
+            <select name="categorie" class="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-secondary">
+                <option value="">Toutes catégories</option>
+                {% for cat in categories %}
+                <option value="{{ cat }}">{{ cat }}</option>
+                {% endfor %}
+            </select>
+            <select name="stock" class="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-secondary">
+                <option value="">Tous stocks</option>
+                <option value="critique">Critique</option>
+                <option value="disponible">Disponible</option>
+            </select>
+            <button type="submit" class="bg-secondary hover:bg-primary text-white px-6 py-2 rounded-lg font-semibold transition">
+                Filtrer
+            </button>
+        </form>
+
+        <div class="overflow-x-auto">
+            <table class="w-full">
+                <thead class="bg-gray-50">
+                    <tr>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Référence</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Nom</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Catégorie</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Quantité</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Seuil</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Prix</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-200">
+                    {% for piece in pieces %}
+                    <tr class="hover:bg-gray-50 {% if piece.est_critique %}bg-red-50{% endif %}">
+                        <td class="px-6 py-4 font-mono text-sm font-semibold">{{ piece.reference }}</td>
+                        <td class="px-6 py-4">
+                            <p class="font-semibold">{{ piece.nom }}</p>
+                            <div class="flex gap-1 mt-1">
+                                {% for marque in piece.marques_compatibles %}
+                                <span class="px-2 py-0.5 bg-gray-100 text-gray-700 rounded text-xs">{{ marque }}</span>
+                                {% endfor %}
+                            </div>
+                        </td>
+                        <td class="px-6 py-4">
+                            <span class="px-3 py-1 bg-purple-100 text-purple-800 rounded-full text-xs">{{ piece.categorie }}</span>
+                        </td>
+                        <td class="px-6 py-4">
+                            <span class="text-lg font-bold {% if piece.est_critique %}text-red-600{% else %}text-green-600{% endif %}">
+                                {{ piece.quantite }}
+                            </span>
+                        </td>
+                        <td class="px-6 py-4 text-gray-600">{{ piece.seuil_critique }}</td>
+                        <td class="px-6 py-4 font-semibold">{{ piece.prix_unitaire }} DH</td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="6" class="px-6 py-12 text-center text-gray-500">Aucune pièce trouvée</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

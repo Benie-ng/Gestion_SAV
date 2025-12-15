@@ -1,0 +1,171 @@
+{% extends 'sav/base.html' %}
+
+{% block title %}Burotop Iris - Service Après-Vente{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<div class="min-h-screen bg-gradient-to-br from-primary via-secondary to-blue-400">
+    <nav class="container mx-auto px-6 py-6">
+        <div class="flex items-center justify-between">
+            <div class="text-white">
+                <h1 class="text-3xl font-bold">BUROTOP IRIS</h1>
+                <p class="text-blue-100">Service Après-Vente Professionnel</p>
+            </div>
+            <a href="{% url 'login' %}" class="bg-white text-primary px-8 py-3 rounded-lg font-semibold hover:shadow-lg transition">
+                Connexion
+            </a>
+        </div>
+    </nav>
+
+    <div class="container mx-auto px-6 py-20">
+        <div class="grid grid-cols-2 gap-12 items-center">
+            <div class="text-white">
+                <h2 class="text-6xl font-bold mb-6 leading-tight">
+                    Gestion SAV<br/>
+                    <span class="text-blue-200">Intelligente</span>
+                </h2>
+                <p class="text-xl text-blue-100 mb-8 leading-relaxed">
+                    Solution complète pour la gestion de votre service après-vente. Suivi des tickets, gestion d'équipe, inventaire intelligent.
+                </p>
+                <div class="flex gap-4">
+                    <a href="{% url 'login' %}" class="bg-white text-primary px-8 py-4 rounded-lg font-semibold hover:shadow-2xl transition text-lg">
+                        Commencer →
+                    </a>
+                    <a href="#features" class="border-2 border-white text-white px-8 py-4 rounded-lg font-semibold hover:bg-white hover:text-primary transition text-lg">
+                        En savoir plus
+                    </a>
+                </div>
+            </div>
+
+            <div class="bg-white/10 backdrop-blur-lg rounded-2xl p-8 border border-white/20">
+                <div class="space-y-6">
+                    <div class="flex items-center gap-4">
+                        <div class="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center">
+                            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                        </div>
+                        <div class="text-white">
+                            <p class="text-3xl font-bold">1500+</p>
+                            <p class="text-blue-100">Tickets Traités</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <div class="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center">
+                            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                            </svg>
+                        </div>
+                        <div class="text-white">
+                            <p class="text-3xl font-bold">25+</p>
+                            <p class="text-blue-100">Techniciens Qualifiés</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <div class="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center">
+                            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                            </svg>
+                        </div>
+                        <div class="text-white">
+                            <p class="text-3xl font-bold">98%</p>
+                            <p class="text-blue-100">Satisfaction Client</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Features Section -->
+<section id="features" class="py-20 bg-gray-50">
+    <div class="container mx-auto px-6">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl font-bold text-primary mb-4">Fonctionnalités Puissantes</h2>
+            <p class="text-xl text-gray-600">Tout ce dont vous avez besoin pour gérer votre SAV</p>
+        </div>
+
+        <div class="grid grid-cols-3 gap-8">
+            <div class="bg-white p-8 rounded-xl shadow-lg hover:shadow-2xl transition">
+                <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mb-6">
+                    <svg class="w-8 h-8 text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path>
+                    </svg>
+                </div>
+                <h3 class="text-xl font-bold text-gray-900 mb-3">Gestion des Tickets</h3>
+                <p class="text-gray-600">Création, suivi et résolution des tickets avec système de priorités et statuts avancés.</p>
+            </div>
+
+            <div class="bg-white p-8 rounded-xl shadow-lg hover:shadow-2xl transition">
+                <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mb-6">
+                    <svg class="w-8 h-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                    </svg>
+                </div>
+                <h3 class="text-xl font-bold text-gray-900 mb-3">Équipe Technique</h3>
+                <p class="text-gray-600">Gestion complète de vos techniciens avec affectation intelligente et suivi de performances.</p>
+            </div>
+
+            <div class="bg-white p-8 rounded-xl shadow-lg hover:shadow-2xl transition">
+                <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mb-6">
+                    <svg class="w-8 h-8 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path>
+                    </svg>
+                </div>
+                <h3 class="text-xl font-bold text-gray-900 mb-3">Inventaire Intelligent</h3>
+                <p class="text-gray-600">Suivi du stock avec alertes automatiques et gestion des mouvements de pièces.</p>
+            </div>
+
+            <div class="bg-white p-8 rounded-xl shadow-lg hover:shadow-2xl transition">
+                <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mb-6">
+                    <svg class="w-8 h-8 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path>
+                    </svg>
+                </div>
+                <h3 class="text-xl font-bold text-gray-900 mb-3">Notifications Temps Réel</h3>
+                <p class="text-gray-600">Alertes instantanées pour les événements importants et mises à jour de statut.</p>
+            </div>
+
+            <div class="bg-white p-8 rounded-xl shadow-lg hover:shadow-2xl transition">
+                <div class="w-16 h-16 bg-yellow-100 rounded-full flex items-center justify-center mb-6">
+                    <svg class="w-8 h-8 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                    </svg>
+                </div>
+                <h3 class="text-xl font-bold text-gray-900 mb-3">Tableaux de Bord</h3>
+                <p class="text-gray-600">Visualisation des KPIs et statistiques avec dashboards personnalisés par rôle.</p>
+            </div>
+
+            <div class="bg-white p-8 rounded-xl shadow-lg hover:shadow-2xl transition">
+                <div class="w-16 h-16 bg-indigo-100 rounded-full flex items-center justify-center mb-6">
+                    <svg class="w-8 h-8 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+                    </svg>
+                </div>
+                <h3 class="text-xl font-bold text-gray-900 mb-3">Sécurité Avancée</h3>
+                <p class="text-gray-600">Authentification sécurisée avec gestion des rôles et permissions granulaires.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="py-20 bg-gradient-to-r from-primary to-secondary">
+    <div class="container mx-auto px-6 text-center">
+        <h2 class="text-4xl font-bold text-white mb-6">Prêt à optimiser votre SAV ?</h2>
+        <p class="text-xl text-blue-100 mb-8">Rejoignez les entreprises qui nous font confiance</p>
+        <a href="{% url 'login' %}" class="inline-block bg-white text-primary px-12 py-4 rounded-lg font-semibold text-lg hover:shadow-2xl transition">
+            Démarrer maintenant
+        </a>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-primary py-8">
+    <div class="container mx-auto px-6 text-center text-blue-200">
+        <p>&copy; 2025 Burotop Iris. Tous droits réservés.</p>
+    </div>
+</footer>
+</div>
+{% endblock %}
